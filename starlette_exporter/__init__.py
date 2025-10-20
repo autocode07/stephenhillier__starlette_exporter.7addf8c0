@@ -24,6 +24,4 @@ def handle_metrics(request):
     if 'prometheus_multiproc_dir' in os.environ:
         registry = CollectorRegistry()
         multiprocess.MultiProcessCollector(registry)
-
-    headers = {'Content-Type': CONTENT_TYPE_LATEST}
     return Response(generate_latest(registry), status_code=200, headers=headers)
