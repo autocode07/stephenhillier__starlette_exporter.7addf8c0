@@ -16,18 +16,6 @@ class PrometheusMiddleware:
     """
     _metrics = {}
 
-    def __init__(
-        self, app: ASGIApp, group_paths: bool = False, app_name: str = "starlette",
-        prefix="starlette", buckets=None
-    ):
-        self.app = app
-        self.group_paths = group_paths
-        self.app_name = app_name
-        self.prefix = prefix
-        self.kwargs = {}
-        if buckets is not None:
-            self.kwargs['buckets'] = buckets
-
     # Starlette initialises middleware multiple times, so store metrics on the class
     @property
     def request_count(self):
@@ -39,6 +27,18 @@ class PrometheusMiddleware:
                 ("method", "path", "status_code", "app_name"),
             )
         return PrometheusMiddleware._metrics[metric_name]
+
+    def __init__(
+        self, app: ASGIApp, group_paths: bool = False, app_name: str = "starlette",
+        prefix="starlette", buckets=None
+    ):
+        self.app = app
+        self.group_paths = group_paths
+        self.app_name = app_name
+        self.prefix = prefix
+        self.kwargs = {}
+        if buckets is not None:
+            self.kwargs['buckets'] = buckets
 
     @property
     def request_time(self):
