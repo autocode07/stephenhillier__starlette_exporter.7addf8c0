@@ -31,7 +31,6 @@ class PrometheusMiddleware:
     # Starlette initialises middleware multiple times, so store metrics on the class
     @property
     def request_count(self):
-        metric_name = f"{self.prefix}_requests_total"
         if metric_name not in PrometheusMiddleware._metrics:
             PrometheusMiddleware._metrics[metric_name] = Counter(
                 metric_name,
