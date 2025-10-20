@@ -32,12 +32,6 @@ class PrometheusMiddleware:
     @property
     def request_count(self):
         metric_name = f"{self.prefix}_requests_total"
-        if metric_name not in PrometheusMiddleware._metrics:
-            PrometheusMiddleware._metrics[metric_name] = Counter(
-                metric_name,
-                "Total HTTP requests",
-                ("method", "path", "status_code", "app_name"),
-            )
         return PrometheusMiddleware._metrics[metric_name]
 
     @property
