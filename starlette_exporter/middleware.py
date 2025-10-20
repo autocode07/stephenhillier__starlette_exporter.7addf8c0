@@ -40,18 +40,6 @@ class PrometheusMiddleware:
             )
         return PrometheusMiddleware._metrics[metric_name]
 
-    @property
-    def request_time(self):
-        metric_name = f"{self.prefix}_request_duration_seconds"
-        if metric_name not in PrometheusMiddleware._metrics:
-            PrometheusMiddleware._metrics[metric_name] = Histogram(
-                metric_name,
-                "HTTP request duration, in seconds",
-                ("method", "path", "status_code", "app_name"),
-                **self.kwargs,
-            )
-        return PrometheusMiddleware._metrics[metric_name]
-
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] not in ["http"]:
             await self.app(scope, receive, send)
